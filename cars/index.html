@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>درايفورا موتورز | Drivora Motors (Demo by Tamam)</title>
+<meta name="description" content="Sample website made by Tamam. نموذج موقع من تمام.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111418">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121417;--deep:#111418;--sand:#f4f4f5;--card:#fff;--gold:#e4572e;--gold2:#ff9a76;--muted:#5d6b6c;--line:#e3e3e6;--wa:#25d366;--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal','Inter',system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html[lang=en] body{font-family:'Inter','Tajawal',system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Cormorant Garamond','Tajawal',serif}
+html[lang=ar] .serif{font-family:'Tajawal',serif;font-weight:800}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+button{font:inherit;cursor:pointer;border:0}
+.tap{transition:transform .15s,box-shadow .2s,background .2s}.tap:active{transform:scale(.96)}
+/* demo bar */
+.demobar{background:#111;color:#f3e6cf;font-size:13px;text-align:center;padding:7px 12px;letter-spacing:.2px}
+.demobar b{color:var(--gold2)}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:rgba(246,241,234,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.sc{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo .mk{width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--gold2);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:1.5px;text-transform:uppercase;line-height:1}
+.links{display:none;gap:26px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.nr{display:flex;gap:8px;align-items:center}
+.lang{background:transparent;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--deep);color:#fff;border-radius:99px;padding:12px 22px;font-weight:700;font-size:15px}
+.btn:hover{box-shadow:0 8px 24px rgba(15,42,46,.25)}
+.btn.gold{background:var(--gold);color:#1b1408}
+.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(6px)}
+.btn.sm{padding:9px 16px;font-size:14px}
+/* hero */
+.hero{position:relative;min-height:calc(100svh - 96px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#123}
+.hero .bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--deep),#000) center/cover}
+.hero .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,24,.25) 0%,rgba(8,22,24,.15) 40%,rgba(8,22,24,.85) 100%)}
+.hero .in{position:relative;z-index:2;padding:40px 0 34px}
+.stars{color:var(--gold2);letter-spacing:4px;font-size:14px}
+.hero h1{font-size:clamp(40px,9vw,84px);line-height:1.02;margin:10px 0 12px;font-weight:600}
+.hero p{max-width:560px;font-size:17px;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* booking card */
+.book{position:relative;z-index:5;margin-top:-26px}
+.bk{background:var(--card);border-radius:22px;box-shadow:0 20px 50px rgba(16,40,43,.14);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:14px;padding:9px 12px;background:#fcfaf7}
+.f label{font-size:12px;color:var(--muted);font-weight:600}
+.f input,.f select{border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);outline:none;width:100%;min-width:0}
+.bk .btn{grid-column:1/-1;padding:15px}
+/* sections */
+section{padding:72px 0}
+.eyebrow{color:var(--gold);font-weight:700;font-size:13px;letter-spacing:2.5px;text-transform:uppercase}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:14px}
+h2{font-size:clamp(30px,6vw,48px);line-height:1.1;margin:8px 0 12px;font-weight:600}
+.lead{color:var(--muted);max-width:620px;font-size:16.5px}
+.grid{display:grid;gap:18px}
+/* rooms */
+.rooms{grid-template-columns:1fr;margin-top:30px}
+.room{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 24px rgba(16,40,43,.06);display:flex;flex-direction:column}
+.ph{aspect-ratio:4/3;background:linear-gradient(135deg,var(--line),var(--gold));overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.room:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12px;font-weight:700;border-radius:99px;padding:5px 11px}
+.room .b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.room h3{font-size:21px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:14px}
+.price{display:flex;align-items:baseline;justify-content:space-between;margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.price b{font-size:22px}.price span{color:var(--muted);font-size:13px}
+/* amenities */
+.dark{background:var(--deep);color:#eef3f2}
+.dark .lead{color:#b8c8c7}
+.am{grid-template-columns:repeat(2,1fr);margin-top:30px}
+.a{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;background:rgba(255,255,255,.03)}
+.a .i{width:42px;height:42px;border-radius:12px;background:rgba(200,161,101,.16);display:grid;place-items:center;margin-bottom:10px}
+.a .i svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.a b{display:block;font-size:16px}.a span{font-size:13.5px;color:#a9bbba}
+/* gallery */
+.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;margin-top:30px;gap:10px}
+.gal div{border-radius:14px;overflow:hidden;background:linear-gradient(135deg,var(--line),var(--gold2))}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .t{grid-row:span 2}
+/* reviews */
+.rv{grid-template-columns:1fr;margin-top:30px}
+.r{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:0 6px 24px rgba(16,40,43,.05)}
+.r p{font-size:16px;margin:8px 0 14px}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1b1408;display:grid;place-items:center;font-weight:800}
+.score{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.score .big{font-size:44px;font-weight:700;line-height:1}
+/* location */
+.loc{display:grid;gap:18px;margin-top:30px}
+.map{border-radius:var(--r);min-height:260px;background:#dfe7e4;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-100%);background:var(--deep);color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700;box-shadow:0 10px 24px rgba(0,0,0,.2);white-space:nowrap}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:var(--deep)}
+.info{background:var(--card);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:14px}
+.info .row{display:flex;gap:12px;align-items:flex-start}
+.info .row svg{flex:none;width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.8;margin-top:2px}
+/* faq */
+details{background:var(--card);border-radius:14px;padding:16px 18px;margin-top:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:8px}
+/* final cta */
+.final{background:linear-gradient(135deg,var(--deep),#000);color:#fff;border-radius:26px;padding:36px 24px;text-align:center}
+.final p{opacity:.85;margin:6px auto 20px;max-width:460px}
+.final .cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+footer{padding:36px 0 110px;color:var(--muted);font-size:14px;text-align:center}
+footer .made{display:inline-block;margin-top:10px;background:#111;color:#f3e6cf;border-radius:99px;padding:7px 14px;font-size:13px}
+/* floating */
+.fab{position:fixed;bottom:18px;inset-inline-end:16px;z-index:50;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 28px rgba(37,211,102,.45)}
+.fab svg{width:30px;height:30px;fill:#fff}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.2s infinite;z-index:-1}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+.stick{position:fixed;bottom:0;left:0;right:0;z-index:45;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;padding-inline-end:90px;transform:translateY(110%);transition:transform .35s}
+.stick.on{transform:none}
+.stick div{font-size:13px;color:var(--muted);line-height:1.3}.stick b{display:block;color:var(--ink);font-size:16px}
+.stick .btn{margin-inline-start:auto}
+/* modal */
+.mod{position:fixed;inset:0;z-index:80;background:rgba(8,20,22,.55);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.mod.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:#fff;border-radius:22px;max-width:440px;width:100%;padding:22px;animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40px)}}
+.sheet h4{font-size:19px;margin-bottom:6px}
+.sheet .sub{color:var(--muted);font-size:14px}
+.bubble{background:#e7ffdb;border-radius:14px 14px 4px 14px;padding:12px 14px;margin:14px 0;font-size:14.5px;white-space:pre-line;border:1px solid #cfeebe}
+html[dir=rtl] .bubble{border-radius:14px 14px 14px 4px}
+.note{font-size:12.5px;color:var(--muted);background:#faf6ef;border-radius:10px;padding:9px 11px;margin-bottom:14px}
+.sheet .btn{width:100%}
+/* reveal */
+.rv-in{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv-in.vis{opacity:1;transform:none}
+@media(min-width:720px){
+ .rooms{grid-template-columns:repeat(3,1fr)}
+ .am{grid-template-columns:repeat(4,1fr)}
+ .gal{grid-template-columns:repeat(4,1fr);grid-auto-rows:190px}
+ .rv{grid-template-columns:repeat(3,1fr)}
+ .loc{grid-template-columns:1.4fr 1fr}
+ .bk{grid-template-columns:repeat(4,1fr) auto;align-items:stretch;padding:14px}
+ .bk .btn{grid-column:auto;padding:0 26px}
+ .final{padding:56px 40px}
+ .mod{align-items:center}
+}
+@media(min-width:960px){.links{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-in{opacity:1;transform:none}}
+.btn.gold{color:#fff}.av{color:#fff}</style>
+</head>
+<body>
+<div class="demobar" data-i="demobar"></div>
+<nav id="nav"><div class="wrap nav">
+ <a href="#top" class="logo"><span class="mk">D</span><span><span data-i="brand"></span><small>Motors</small></span></a>
+ <div class="links"><a href="#cards" data-i="n1"></a><a href="#amenities" data-i="n2"></a><a href="#gallery" data-i="n3"></a><a href="#reviews" data-i="n4"></a><a href="#location" data-i="n5"></a></div>
+ <div class="nr"><button class="lang tap" id="lang">English</button><a href="#book" class="btn sm tap" data-i="booknow"></a></div>
+</div></nav>
+<header class="hero" id="top">
+ <div class="bg"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=70" alt="" onerror="this.remove()"></div>
+ <div class="wrap in">
+  <div class="stars" data-i="kicker"></div>
+  <h1 class="serif" data-i="h1"></h1>
+  <p data-i="hp"></p>
+  <div class="cta"><a href="#book" class="btn gold tap" data-i="cta1"></a><button class="btn ghost tap" data-wa data-i="wa"></button></div>
+ </div>
+</header>
+<div class="wrap book" id="book"><form class="bk" id="bk"></form></div>
+<section id="cards"><div class="wrap">
+ <div class="eyebrow" data-i="e1"></div><h2 class="serif" data-i="h2c"></h2><p class="lead" data-i="lc"></p>
+ <div class="grid rooms" id="cardsGrid"></div>
+</div></section>
+<section class="dark" id="amenities"><div class="wrap">
+ <div class="eyebrow" data-i="e2"></div><h2 class="serif" data-i="h2a"></h2><p class="lead" data-i="la"></p>
+ <div class="grid am" id="am"></div>
+</div></section>
+<section id="gallery"><div class="wrap">
+ <div class="eyebrow" data-i="e3"></div><h2 class="serif" data-i="h2g"></h2>
+ <div class="grid gal"><div class="t"><img loading="lazy" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=700&q=70" alt="" onerror="this.remove()"></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=700&q=70" alt="" onerror="this.remove()"></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=700&q=70" alt="" onerror="this.remove()"></div><div class="t"><img loading="lazy" src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=700&q=70" alt="" onerror="this.remove()"></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=700&q=70" alt="" onerror="this.remove()"></div><div><img loading="lazy" src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=700&q=70" alt="" onerror="this.remove()"></div></div>
+</div></section>
+<section id="reviews" style="padding-top:0"><div class="wrap">
+ <div class="eyebrow" data-i="e4"></div><h2 class="serif" data-i="h2v"></h2>
+ <div class="score"><span class="big">9.4</span><div><div class="stars" style="color:var(--gold)">★★★★★</div><span class="lead" style="font-size:14px" data-i="sc"></span></div></div>
+ <div class="grid rv" id="rv"></div>
+</div></section>
+<section id="location" style="padding-top:0"><div class="wrap">
+ <div class="eyebrow" data-i="e5"></div><h2 class="serif" data-i="h2l"></h2>
+ <div class="loc">
+  <div class="map"><svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><rect width="400" height="260" fill="#e7ebe8"/><path d="M0 200 C80 180 140 225 230 200 S360 170 400 185 V260 H0Z" fill="#cfe3d2"/><g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><path d="M-10 70 H410"/><path d="M120 -10 V200"/><path d="M290 -10 L250 200"/><path d="M-10 140 C100 120 300 130 410 110"/></g><g fill="#d6ddd8"><rect x="20" y="20" width="80" height="38" rx="6"/><rect x="140" y="85" width="90" height="40" rx="6"/><rect x="310" y="15" width="70" height="44" rx="6"/><rect x="30" y="85" width="70" height="40" rx="6"/></g></svg><div class="pin" data-i="pin"></div></div>
+  <div class="info"><div id="inf"></div><button class="btn tap" data-demo="map" data-i="dir"></button></div>
+ </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+ <div class="eyebrow" data-i="e6"></div><h2 class="serif" data-i="h2f"></h2><div id="faq"></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="final">
+ <h2 class="serif" data-i="fh"></h2><p data-i="fp"></p>
+ <div class="cta"><a href="#book" class="btn gold tap" data-i="booknow"></a><button class="btn ghost tap" data-wa data-i="wa"></button></div>
+</div></div></section>
+<footer><div class="wrap"><div>© Drivora Motors · <span data-i="fic"></span></div><div class="made" data-i="made"></div></div></footer>
+<div class="stick" id="stick"><div><span data-i="stk1"></span><b data-i="stk2"></b></div><a href="#book" class="btn sm tap" data-i="booknow"></a></div>
+<button class="fab tap" data-wa aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4s-1.2 1.2-1.2 2.9 1.2 3.3 1.4 3.6 2.4 3.7 5.8 5.2c2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.6s.3-1.4.2-1.6-.3-.2-.6-.4z"/></svg></button>
+<div class="mod" id="mod"><div class="sheet"><h4 id="mt"></h4><div class="sub" id="ms"></div><div class="bubble" id="mb"></div><div class="note" id="mn"></div><button class="btn tap" id="mc"></button></div></div>
+
+<script>const C={"key": "carsl", "ar": {"n2": "المميزات", "n3": "الصور", "n4": "آراء العملاء", "n5": "الموقع", "wa": "تواصل واتساب", "e3": "الصور", "e4": "آراء العملاء", "e5": "الموقع", "e6": "أسئلة شائعة", "h2f": "عندك سؤال؟", "dir": "افتح الموقع على الخريطة", "made": "صُمّم بواسطة تمام · Tamam", "choose": "تجربة", "ms": "هذي الرسالة توصل لواتساب المعرض مباشرة:", "mn": "هذا نموذج للعرض من تمام. بموقعك الحقيقي، الزر يفتح واتساب حقك والرسالة مكتوبة جاهزة، وتوصلك الطلبات بدون أي تطبيق.", "mc": "تمام، فهمت", "watitle": "محادثة واتساب", "mapt": "الخريطة", "mapb": "بموقعك الحقيقي، هذا الزر يفتح موقعك على خرائط جوجل مباشرة.", "sc": "ممتاز · مثال لتقييمات العملاء", "title": "درايفورا موتورز | Drivora Motors (Demo by Tamam)", "demobar": "نموذج موقع من <b>تمام</b> · معرض خيالي للعرض فقط", "brand": "درايفورا موتورز", "n1": "السيارات", "booknow": "احجز تجربة", "kicker": "جديد ومستعمل مفحوص", "h1": "سيارتك الجاية، بدون وجع راس", "hp": "سيارات جديدة ومستعملة مفحوصة، أسعار واضحة، تمويل وتقسيط، وتجربة قيادة بنفس اليوم.", "cta1": "شوف السيارات", "form": [["السيارة", "select", ["SUV عائلية", "سيدان", "رياضية", "بيك أب", "مو متأكد"]], ["جديد أو مستعمل", "select", ["جديد", "مستعمل", "الاثنين"]], ["طريقة الدفع", "select", ["كاش", "تقسيط", "بدل سيارتي"]], ["الاسم", "text", "اسمك"]], "send": "أرسل طلبك", "e1": "سيارات مختارة", "h2c": "وصل حديثاً", "lc": "كل سيارة مفحوصة ١٥٠ نقطة، وتقرير الفحص معك قبل الشراء.", "unit": "", "cards": [["SUV عائلية ٢٠٢٤", "جديد", "٧ مقاعد · بنزين · أوتوماتيك", "$38,900", "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=70"], ["سيدان اقتصادية ٢٠٢٢", "مستعمل مفحوص", "٤٥ ألف كم · ضمان ٦ شهور", "$16,500", "https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=800&q=70"], ["كوبيه رياضية ٢٠٢٣", "مميز", "٢ باب · ٣٨٠ حصان", "$54,000", "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70"]], "e2": "ليش درايفورا؟", "h2a": "نشتري ونبيع بثقة", "la": "بدون أسعار مخفية، وبدون ضغط. أنت تقرر وإحنا نسهل.", "am": [["فحص ١٥٠ نقطة", "تقرير مكتوب", "shield"], ["ضمان", "على المستعمل", "star"], ["تقسيط", "بدفعة أولى بسيطة", "card"], ["بدل سيارتك", "تقييم عادل", "car"], ["تجربة قيادة", "بنفس اليوم", "key"], ["صيانة", "مركز خاص", "wrench"], ["أوراق جاهزة", "نخلص لك التسجيل", "cal"], ["رد سريع", "على واتساب", "chat"]], "h2g": "من المعرض", "h2v": "عملاؤنا راضين", "pin": "📍 درايفورا موتورز", "info": [["يومياً ٩ص لين ١٠م", "الجمعة من ٤ العصر", "clock"], ["معرض داخلي مكيف", "موقف واسع للعملاء", "map"], ["تجربة قيادة", "احجزها أونلاين", "key"]], "rv": [["اشتريت مستعملة وعطوني تقرير فحص كامل. ما فيه ولا مفاجأة.", "يوسف", "سيدان"], ["بدلت سيارتي القديمة وتقييمهم كان عادل جداً.", "نواف", "SUV"], ["التقسيط كان سهل، وخلصوا كل الأوراق عني.", "هند", "تقسيط"]], "faq": [["هل المستعمل عليه ضمان؟", "نعم، ضمان ٦ شهور على المحرك والقير."], ["هل يوجد تقسيط؟", "نعم، بالتعاون مع البنوك وبدفعة أولى بسيطة."], ["تشترون سيارتي؟", "نعم، نقيّمها ونعطيك سعر عادل أو نبدلها."], ["أقدر أجرب قبل ما أشتري؟", "أكيد، احجز تجربة قيادة من الموقع."]], "fh": "جاهز لسيارتك الجديدة؟", "fp": "قول لنا وش تدور، ونرسل لك الخيارات على واتساب خلال دقائق.", "fic": "اسم ومعرض خيالي للعرض", "stk1": "سيارات جديدة", "stk2": "كل أسبوع", "mt": "طلبك جاهز ✅", "msgHead": "مرحباً، أدور على سيارة من درايفورا 🚗", "wamsg": "مرحباً، أبي أسأل عن سيارة 🚗", "pickField": 99}, "en": {"n2": "Why us", "n3": "Gallery", "n4": "Reviews", "n5": "Location", "wa": "Chat on WhatsApp", "e3": "Gallery", "e4": "Reviews", "e5": "Location", "e6": "FAQ", "h2f": "Got a question?", "dir": "Open on the map", "made": "Designed by Tamam · تمام", "choose": "Test drive", "ms": "This message goes straight to the dealer's WhatsApp:", "mn": "This is a Tamam demo. On your real site, this button opens YOUR WhatsApp with the message already written, so requests reach you with no app needed.", "mc": "Got it", "watitle": "WhatsApp chat", "mapt": "Map", "mapb": "On your real site, this button opens your location in Google Maps.", "sc": "Excellent · sample customer ratings", "title": "Drivora Motors | درايفورا (Demo by Tamam)", "demobar": "Sample website by <b>Tamam</b> · fictional dealer, for demo only", "brand": "Drivora Motors", "n1": "Cars", "booknow": "Test drive", "kicker": "New &amp; certified used", "h1": "Your next car, zero headache", "hp": "New and inspected used cars, clear prices, financing, and same-day test drives.", "cta1": "See cars", "form": [["Car type", "select", ["Family SUV", "Sedan", "Sports", "Pickup", "Not sure"]], ["New or used", "select", ["New", "Used", "Both"]], ["Payment", "select", ["Cash", "Installments", "Trade-in"]], ["Name", "text", "Your name"]], "send": "Send request", "e1": "Featured cars", "h2c": "Just arrived", "lc": "Every car passes a 150-point inspection, and you get the report before you buy.", "unit": "", "cards": [["Family SUV 2024", "New", "7 seats · petrol · automatic", "$38,900", "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=70"], ["Economy Sedan 2022", "Certified used", "45k km · 6-month warranty", "$16,500", "https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=800&q=70"], ["Sports Coupe 2023", "Featured", "2 doors · 380 hp", "$54,000", "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=70"]], "e2": "Why Drivora?", "h2a": "Buy and sell with trust", "la": "No hidden prices, no pressure. You decide, we make it easy.", "am": [["150-point check", "Written report", "shield"], ["Warranty", "On used cars", "star"], ["Installments", "Low down payment", "card"], ["Trade-in", "Fair valuation", "car"], ["Test drive", "Same day", "key"], ["Service", "Own workshop", "wrench"], ["Paperwork", "We handle it", "cal"], ["Fast replies", "On WhatsApp", "chat"]], "h2g": "From the showroom", "h2v": "Happy customers", "pin": "📍 Drivora Motors", "info": [["Daily 9 AM to 10 PM", "Fridays from 4 PM", "clock"], ["Indoor showroom", "Plenty of parking", "map"], ["Test drives", "Book online", "key"]], "rv": [["Bought a used car and got a full inspection report. No surprises.", "Yousef", "Sedan"], ["Traded in my old car and their offer was very fair.", "Nawaf", "SUV"], ["Installments were easy, and they handled all the paperwork.", "Hind", "Installments"]], "faq": [["Do used cars have a warranty?", "Yes, 6 months on engine and gearbox."], ["Do you offer installments?", "Yes, through partner banks with a low down payment."], ["Do you buy cars?", "Yes, we value yours and pay fairly or trade it in."], ["Can I test drive first?", "Of course, book a test drive on the site."]], "fh": "Ready for your new car?", "fp": "Tell us what you're after and we send options on WhatsApp within minutes.", "fic": "fictional name and dealer, for demo", "stk1": "New arrivals", "stk2": "every week", "mt": "Request ready ✅", "msgHead": "Hi, I'm looking for a car at Drivora 🚗", "wamsg": "Hi, I'd like to ask about a car 🚗", "pickField": 99}};
+
+const IC={pool:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/>',cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 14 10"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',heart:'<path d="M12 20s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.4-8 10-8 10z"/>',bike:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-7h5l3 7M10 10 8 6H6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',tooth:'<path d="M7 3c-2 0-4 2-4 5 0 4 2 5 2.5 9 .3 2.5 1.2 4 2.2 4s1.3-2 1.8-4 1-3 2.5-3 2 1 2.5 3 .8 4 1.8 4 1.9-1.5 2.2-4c.5-4 2.5-5 2.5-9 0-3-2-5-4-5-2.5 0-3 1-5 1S9.5 3 7 3z"/>',scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 18M8.5 16 20 6"/>',home:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',wrench:'<path d="M14 6a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3L16 8"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24">${IC[k]||IC.star}</svg>`;
+let L=(()=>{try{return localStorage.getItem(C.key)||'ar'}catch(e){return 'ar'}})();
+const $=s=>document.querySelector(s);
+function render(){
+ const t=C[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title=t.title;
+ document.querySelectorAll('[data-i]').forEach(e=>{const k=e.dataset.i;if(t[k]!=null)e.innerHTML=t[k]});
+ $('#lang').textContent=L==='ar'?'English':'عربي';
+ $('#bk').innerHTML=t.form.map((f,i)=>`<div class="f"><label>${f[0]}</label>${f[1]==='select'?`<select data-l="${f[0]}" id="f${i}">${f[2].map(o=>`<option>${o}</option>`).join('')}</select>`:`<input data-l="${f[0]}" id="f${i}" type="${f[1]}" ${f[2]?`placeholder="${f[2]}"`:''} ${f[1]==='text'?'':'required'}>`}</div>`).join('')+`<button class="btn tap">${t.send}</button>`;
+ document.querySelectorAll('#bk input[type=date]').forEach((x,i)=>{const d=new Date();d.setDate(d.getDate()+3+i*3);x.value=d.toISOString().slice(0,10);x.min=new Date().toISOString().slice(0,10)});
+ document.querySelectorAll('#bk input[type=time]').forEach(x=>x.value='19:30');
+ $('#cardsGrid').innerHTML=t.cards.map(r=>`<article class="room rv-in"><div class="ph"><img loading="lazy" src="${r[4]}" alt="${r[0]}" onerror="this.remove()">${r[1]?`<span class="tag">${r[1]}</span>`:''}</div><div class="b"><h3>${r[0]}</h3><div class="meta">${r[2]}</div><div class="price"><div><b>${r[3]}</b> <span>${t.unit||''}</span></div><button class="btn sm tap" data-pick="${r[0]}">${t.choose}</button></div></div></article>`).join('');
+ $('#am').innerHTML=t.am.map(a=>`<div class="a rv-in"><div class="i">${svg(a[2])}</div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+ $('#rv').innerHTML=t.rv.map(r=>`<div class="r rv-in"><div class="stars" style="color:var(--gold)">★★★★★</div><p>“${r[0]}”</p><div class="who"><span class="av">${r[1][0]}</span><span><b style="color:var(--ink)">${r[1]}</b> · ${r[2]}</span></div></div>`).join('');
+ $('#inf').innerHTML=t.info.map(r=>`<div class="row">${svg(r[2])}<div><b>${r[0]}</b><div class="lead" style="font-size:14px">${r[1]}</div></div></div>`).join('');
+ $('#inf').style.cssText='display:flex;flex-direction:column;gap:14px';
+ $('#faq').innerHTML=t.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+ document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const s=document.querySelector('#bk select[data-pick-target]')||document.querySelector('#f'+t.pickField);if(s){[...s.options].forEach(o=>{if(o.text===b.dataset.pick)s.value=o.text})}$('#book').scrollIntoView({behavior:'smooth',block:'center'})});
+ $('#bk').onsubmit=e=>{e.preventDefault();const lines=[...document.querySelectorAll('#bk [data-l]')].map(x=>`${x.dataset.l}: ${x.value||'-'}`);show(t.mt,t.ms,t.msgHead+'\n'+lines.join('\n'))};
+ observe();
+}
+function show(title,sub,bubble){const t=C[L];$('#mt').textContent=title;$('#ms').textContent=sub;$('#mb').textContent=bubble;$('#mb').style.display=bubble?'block':'none';$('#mn').textContent=t.mn;$('#mc').textContent=t.mc;$('#mod').classList.add('on')}
+$('#mc').onclick=()=>$('#mod').classList.remove('on');
+$('#mod').onclick=e=>{if(e.target.id==='mod')$('#mod').classList.remove('on')};
+$('#lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem(C.key,L)}catch(e){}render()};
+document.addEventListener('click',e=>{const t=C[L];if(e.target.closest('[data-wa]'))show(t.watitle,t.ms,t.wamsg);if(e.target.closest('[data-demo=map]'))show(t.mapt,t.mapb,'')});
+let io;function observe(){if(!('IntersectionObserver'in window)){document.querySelectorAll('.rv-in').forEach(e=>e.classList.add('vis'));return}io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv-in:not(.vis)').forEach(e=>io.observe(e))}
+addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('sc',y>10);$('#stick').classList.toggle('on',y>innerHeight*.9)},{passive:true});
+render();
+</script>
+</body>
+</html>
