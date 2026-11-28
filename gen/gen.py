@@ -62,7 +62,7 @@ BODY = r'''
 JS = r'''
 const IC={pool:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/>',cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',leaf:'<path d="M5 19c0-8 6-14 15-14 0 9-6 15-14 15"/><path d="M5 19 14 10"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',heart:'<path d="M12 20s-8-4.6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.4-8 10-8 10z"/>',bike:'<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-7h5l3 7M10 10 8 6H6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',tooth:'<path d="M7 3c-2 0-4 2-4 5 0 4 2 5 2.5 9 .3 2.5 1.2 4 2.2 4s1.3-2 1.8-4 1-3 2.5-3 2 1 2.5 3 .8 4 1.8 4 1.9-1.5 2.2-4c.5-4 2.5-5 2.5-9 0-3-2-5-4-5-2.5 0-3 1-5 1S9.5 3 7 3z"/>',scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8 20 18M8.5 16 20 6"/>',home:'<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',map:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',card:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',wrench:'<path d="M14 6a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3L16 8"/>',chat:'<path d="M4 5h16v11H8l-4 4z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24">${IC[k]||IC.star}</svg>`;
-let L=(()=>{try{return localStorage.getItem(C.key)||'ar'}catch(e){return 'ar'}})();
+let L=(()=>{try{const q=new URLSearchParams(location.search).get('l');if(q==='en'||q==='ar')return q;return localStorage.getItem(C.key)||'ar'}catch(e){return 'ar'}})();
 const $=s=>document.querySelector(s);
 function render(){
  const t=C[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title=t.title;
@@ -89,6 +89,9 @@ document.addEventListener('click',e=>{const t=C[L];if(e.target.closest('[data-wa
 let io;function observe(){if(!('IntersectionObserver'in window)){document.querySelectorAll('.rv-in').forEach(e=>e.classList.add('vis'));return}io=io||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv-in:not(.vis)').forEach(e=>io.observe(e))}
 addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('sc',y>10);$('#stick').classList.toggle('on',y>innerHeight*.9)},{passive:true});
 render();
+'''
+
+CLARITY = r'''<script>(function(){var r='';try{r=(new URLSearchParams(location.search).get('r')||localStorage.getItem('tw_r')||'').replace(/[^\w-]/g,'').slice(0,24)}catch(e){}(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zkmbjrep3u");try{clarity("set","page","demo_"+location.pathname.split("/")[1]);if(r)clarity("set","rep",r)}catch(e){}})();</script>
 '''
 
 COMMON = {
@@ -118,7 +121,7 @@ for slug, s in SITES.items():
 <meta name="description" content="Sample website made by Tamam. نموذج موقع من تمام.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="{s['vars'].get('deep', '#111')}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{CLARITY}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}{s.get('css', '')}</style>
 </head>

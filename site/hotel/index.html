@@ -7,6 +7,7 @@
 <meta name="description" content="Sample hotel website made by Tamam. نموذج موقع فندق من تمام.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f2a2e">
+<script>(function(){var r='';try{r=(new URLSearchParams(location.search).get('r')||localStorage.getItem('tw_r')||'').replace(/[^\w-]/g,'').slice(0,24)}catch(e){}(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zkmbjrep3u");try{clarity("set","page","demo_"+location.pathname.split("/")[1]);if(r)clarity("set","rep",r)}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +55,7 @@ nav.sc{border-color:var(--line)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 /* booking card */
 .book{position:relative;z-index:5;margin-top:-26px}
-.bk{background:var(--card);border-radius:22px;box-shadow:0 20px 50px rgba(16,40,43,.14);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk{background:var(--card);border-radius:22px;box-shadow:0 20px 50px rgba(16,40,43,.14);padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.f{min-width:0}.f input[type=date],.f input[type=time]{-webkit-appearance:none;appearance:none;min-height:24px}
 .f{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:14px;padding:9px 12px;background:#fcfaf7}
 .f label{font-size:12px;color:var(--muted);font-weight:600}
 .f input,.f select{border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);outline:none;width:100%;min-width:0}
@@ -156,6 +157,8 @@ html[dir=rtl] .bubble{border-radius:14px 14px 14px 4px}
  .mod{align-items:center}
 }
 @media(min-width:960px){.links{display:flex}}
+.btn{white-space:nowrap}
+@media(max-width:360px){.logo small{display:none}.logo{font-size:14px;gap:8px}.logo .mk{width:32px;height:32px;font-size:19px}.nr .btn.sm{padding:8px 12px;font-size:13px}.lang{padding:6px 10px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv-in{opacity:1;transform:none}}
 </style>
 </head>
@@ -284,7 +287,7 @@ en:{demobar:'Sample website by <b>Tamam</b> · fictional hotel, for demo only',b
  msg:(a,b,g,r)=>`Hi, I'd like to book at Azuria Hotel 🌴\nCheck-in: ${a}\nCheck-out: ${b}\nGuests: ${g}\nRoom: ${r}`,
  wamsg:'Hi, I have a question about rooms and rates 🌴',watitle:'WhatsApp chat',mapt:'Map',mapb:'On your real site, this button opens your location in Google Maps.'}};
 const IC={pool:'<path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/>',cup:'<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',spa:'<path d="M12 21c-5 0-8-3-8-7 3 0 6 1 8 4 2-3 5-4 8-4 0 4-3 7-8 7z"/><path d="M12 18c-2-3-2-7 0-11 2 4 2 8 0 11z"/>',wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>',car:'<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3z"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/>',plane:'<path d="M10 14 3 11l1-2 8 1 4-6h2l-2 7 5 1 1 2-6 1-3 6h-2l1-6z"/>',gym:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',bell:'<path d="M4 18h16M6 18a6 6 0 0 1 12 0M12 9V7M10 7h4"/>'};
-let L=(()=>{try{return localStorage.getItem('azl')||'ar'}catch(e){return 'ar'}})();
+let L=(()=>{try{const q=new URLSearchParams(location.search).get('l');if(q==='en'||q==='ar')return q;return localStorage.getItem('azl')||'ar'}catch(e){return 'ar'}})();
 const $=s=>document.querySelector(s);
 function render(){
  const t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
